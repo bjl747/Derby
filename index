@@ -1,0 +1,187 @@
+import React, { useState } from 'react';
+import { Search, Trophy, Medal, Award } from 'lucide-react';
+
+const HORSES = {
+  1: { name: "Renegade", odds: "5/1" },
+  2: { name: "Albus", odds: "50/1" },
+  3: { name: "Intrepido", odds: "55/1" },
+  4: { name: "Litmus Test", odds: "34/1" },
+  6: { name: "Commandment", odds: "7/1" },
+  7: { name: "Danon Bourbon", odds: "14/1" },
+  8: { name: "So Happy", odds: "6/1" },
+  10: { name: "Wonder Dean", odds: "20/1" },
+  11: { name: "Incredibolt", odds: "27/1" },
+  12: { name: "Chief Wallabee", odds: "9/1" },
+  14: { name: "Potente", odds: "23/1" },
+  15: { name: "Emerging Market", odds: "11/1" },
+  16: { name: "Pavlovian", odds: "52/1" },
+  17: { name: "Six Speed", odds: "40/1" },
+  18: { name: "Further Ado", odds: "7/1" },
+  19: { name: "Golden Tempo", odds: "36/1" },
+  21: { name: "Great White", odds: "29/1" },
+  22: { name: "Ocelli", odds: "50/1" },
+  23: { name: "Robusta", odds: "N/A" }
+};
+
+const PLAYERS = [
+  { name: "Alan", w: 12, p: 2, s: 22 },
+  { name: "Alex", w: 8, p: 12, s: 10 },
+  { name: "Anthony", w: 7, p: 14, s: 11 },
+  { name: "Bartak", w: 16, p: 8, s: 18 },
+  { name: "BJ", w: 15, p: 3, s: 7 },
+  { name: "Chris M", w: 2, p: 7, s: 14 },
+  { name: "Chris W", w: 14, p: 10, s: 16 },
+  { name: "Diana", w: 10, p: 17, s: 23 },
+  { name: "Jan", w: 23, p: 6, s: 1 },
+  { name: "Kevin B", w: 11, p: 11, s: 6 },
+  { name: "Kevin K", w: 21, p: 21, s: 2 },
+  { name: "Kim", w: 1, p: 15, s: 4 },
+  { name: "Liz", w: 6, p: 22, s: 8 },
+  { name: "Mike", w: 18, p: 14, s: 17 },
+  { name: "Nick", w: 22, p: 4, s: 12 },
+  { name: "Paul", w: 3, p: 16, s: 21 },
+  { name: "Regina", w: 4, p: 23, s: 3 },
+  { name: "Ted", w: 17, p: 18, s: 15 },
+  { name: "Tom", w: 19, p: 1, s: 19 }
+];
+
+export default function App() {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredPlayers = PLAYERS.filter(player => 
+    player.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const getHorseDisplay = (horseNum) => {
+    const horse = HORSES[horseNum];
+    if (!horse) return { name: "Unknown", odds: "N/A" };
+    return horse;
+  };
+
+  return (
+    <div className="min-h-screen bg-stone-100 font-sans pb-8">
+      {/* Header Section */}
+      <header className="bg-red-800 text-white shadow-md rounded-b-3xl mb-6">
+        <div className="max-w-md mx-auto px-4 py-8">
+          <div className="flex flex-col items-center justify-center space-y-2">
+            <h1 className="text-3xl font-bold tracking-tight text-center uppercase">Derby Pool 152</h1>
+            <p className="text-red-200 text-sm font-medium tracking-widest">CHURCHILL DOWNS</p>
+          </div>
+          
+          <div className="mt-6 bg-red-900/50 rounded-2xl p-4 flex justify-between items-center border border-red-700/50">
+            <div className="text-center">
+              <p className="text-xs text-red-200 uppercase font-semibold">Win</p>
+              <p className="text-xl font-bold text-yellow-400">$380</p>
+            </div>
+            <div className="h-8 w-px bg-red-700"></div>
+            <div className="text-center">
+              <p className="text-xs text-red-200 uppercase font-semibold">Place</p>
+              <p className="text-xl font-bold text-gray-300">$190</p>
+            </div>
+            <div className="h-8 w-px bg-red-700"></div>
+            <div className="text-center">
+              <p className="text-xs text-red-200 uppercase font-semibold">Show</p>
+              <p className="text-xl font-bold text-orange-400">$95</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-md mx-auto px-4 space-y-6">
+        
+        {/* Search Bar */}
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Search className="h-5 w-5 text-gray-400" />
+          </div>
+          <input
+            type="text"
+            className="block w-full pl-12 pr-4 py-3.5 bg-white border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-shadow shadow-sm text-lg"
+            placeholder="Search by name..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+
+        {/* Player Cards */}
+        <div className="space-y-4">
+          {filteredPlayers.length > 0 ? (
+            filteredPlayers.map((player) => (
+              <div key={player.name} className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div className="bg-stone-50 px-4 py-3 border-b border-gray-100 flex justify-between items-center">
+                  <h2 className="text-xl font-bold text-gray-900">{player.name}</h2>
+                  <div className="flex space-x-1">
+                    <Trophy className="w-4 h-4 text-yellow-500" />
+                    <Medal className="w-4 h-4 text-gray-400" />
+                    <Award className="w-4 h-4 text-orange-400" />
+                  </div>
+                </div>
+                
+                <div className="p-4 space-y-3">
+                  {/* Win Position */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="flex-shrink-0 w-8 h-8 bg-yellow-100 text-yellow-700 rounded-full flex items-center justify-center font-bold text-sm">
+                        W
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-gray-900">
+                          <span className="text-gray-500 mr-1">#{player.w}</span> 
+                          {getHorseDisplay(player.w).name}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                      {getHorseDisplay(player.w).odds}
+                    </span>
+                  </div>
+
+                  {/* Place Position */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="flex-shrink-0 w-8 h-8 bg-gray-100 text-gray-600 rounded-full flex items-center justify-center font-bold text-sm">
+                        P
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-gray-900">
+                          <span className="text-gray-500 mr-1">#{player.p}</span> 
+                          {getHorseDisplay(player.p).name}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                      {getHorseDisplay(player.p).odds}
+                    </span>
+                  </div>
+
+                  {/* Show Position */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="flex-shrink-0 w-8 h-8 bg-orange-100 text-orange-700 rounded-full flex items-center justify-center font-bold text-sm">
+                        S
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-gray-900">
+                          <span className="text-gray-500 mr-1">#{player.s}</span> 
+                          {getHorseDisplay(player.s).name}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                      {getHorseDisplay(player.s).odds}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="text-center py-12 bg-white rounded-2xl border border-gray-200 border-dashed">
+              <p className="text-gray-500 text-lg">No players found matching "{searchTerm}"</p>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
